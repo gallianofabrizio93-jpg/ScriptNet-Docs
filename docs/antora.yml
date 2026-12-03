@@ -1,0 +1,5 @@
+name: scriptnet
+version: 'latest'
+title: 'ScriptNet'
+nav:
+- modules/ROOT/nav.adoc
