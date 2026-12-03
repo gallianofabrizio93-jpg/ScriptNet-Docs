@@ -1,0 +1,56 @@
+= Adding ScriptNet support to your mod
+
+You don't need to depend on ScriptNet.
+Every `BlueprintCallable` or `BlueprintPure` function and every Blueprint-visible property of your building
+can already be used from scripts (see xref:other-mods.adoc[]).
+Clear function and property names help players find them in `g:functions()`.
+
+== Keeping your balance safe
+
+Scripts only reach what your building already exposes to Blueprints.
+If a function would let a player skip a cost, unlock or research of your mod,
+either keep it out of Blueprint access, or let us know and ScriptNet will block it
+or only allow it once the matching research is done.
+
+== ScriptNet Library
+
+If your mod wants to talk *to* ScriptNet, use the Blueprint function library **ScriptNet Library**
+(C++: `UScriptNetLibrary`, header `ScriptNetLibrary.h`).
+
+[cols="1,2"]
+|===
+|Node |What it does
+
+|`Send Event (Building, Name, Value, Text)`
+|Sends an event to every ScriptNet computer whose network contains the building.
+Scripts receive it with `event.pull()` as `name, building, value, text`.
+Returns how many computers received it.
+
+|`Is Connected To Computer (Building)`
+|True if the building is in a ScriptNet network with a computer.
+
+|`Get Script Net Name (Building)`
+|The name the player gave the building in ScriptNet.
+
+|`Get Script Net Version`
+|ScriptNet's version, for example `1.2.0`.
+|===
+
+To keep ScriptNet optional, call these nodes only when ScriptNet is installed,
+for example by checking the plugin in C++ or by putting the calls in a small optional module.
+
+== Receiving events in Lua
+
+[source,lua]
+----
+while true do
+  local name, building, value, text = event.pull()
+  if name == "overheat" then
+    print(text .. ": " .. value)
+  end
+end
+----
+
+== Questions
+
+Wishes for more hooks or questions: https://discord.gg/V2qsQhQtw4[ScriptNet Discord].
