@@ -1,0 +1,29 @@
+= ScriptNet
+
+ScriptNet is a Lua scripting mod for Satisfactory, similar to FicsIt-Networks.
+Players build computers, cables, network adapters, screens, control panels and sensors,
+and control their factory with ready-made or self-written Lua scripts.
+
+* Mod page: https://ficsit.app/mod/ScriptNet[ScriptNet on ficsit.app]
+* Community: https://discord.gg/V2qsQhQtw4[ScriptNet Discord]
+
+== How buildings are connected
+
+A **network adapter** is placed next to a building and cabled to a **computer**.
+From then on, scripts on that computer can read and control the building.
+
+[source,lua]
+----
+local g = net.adapter(1)     -- building at adapter A1
+print(g:info().status)       -- e.g. "RUNNING"
+g:setPotential(1.5)          -- 150 %, only as far as power shards allow
+----
+
+ScriptNet's own commands always respect game progress: clock speed only as far as power shards are inserted,
+production amplification only with Somersloops, recipes only when unlocked.
+
+== For mod makers
+
+ScriptNet works with buildings from other mods without any setup.
+See xref:other-mods.adoc[] for what players can do,
+and xref:mod-support.adoc[] if you want your mod to talk to ScriptNet directly.
