@@ -1,0 +1,35 @@
+= Refined Power reactors
+
+ScriptNet has its own commands for the support rings of the Refined Power Modular Reactor.
+They use the functions the ring itself offers and keep the same limits as the reactor window.
+
+[source,lua]
+----
+local r = net.find("Ring 1")[1]   -- adapter named "Ring 1"
+local d = r:reactor()
+print(d.rate, d.heat, d.water, d.coolant, d.mw)
+
+r:setReactorRate(150)             -- 10-250 %, applies at the next reactor cycle
+r:setReactorPower(true)           -- power production on/off
+r:setReactorSteam(true)           -- steam, only after the MAM research
+r:startReactor()                  -- start when ready
+----
+
+[cols="1,2"]
+|===
+|Field of `r:reactor()` |Meaning
+
+|`rate`, `nextRate` |Current reaction rate and the rate for the next cycle in %
+|`heat`, `water`, `coolant`, `fuel`, `steam`, `charge` |Fill levels in %
+|`mw` |Power output
+|`power`, `steamMode` |Which production mode is on
+|`locked`, `canStart` |All chambers locked, reactor ready to start
+|===
+
+== Control panels
+
+Panel parts linked to a reactor ring get their own modes without any script:
+
+* Knob and fader: reaction rate 10-250 %
+* Gauge and display: output, reaction rate, heat, water, coolant, fuel or steam
+* Lamp: overheating, running, water, coolant or fuel missing
