@@ -1,0 +1,62 @@
+= Using buildings from other mods
+
+ScriptNet works with buildings from other mods. Nothing has to be registered:
+as soon as a ScriptNet network adapter stands next to a building and is cabled to a computer, scripts can use it.
+
+== Machines, storage, tanks and generators
+
+Buildings from other mods that are built on Satisfactory's own building types (most are)
+work like vanilla ones: `g:info()`, `g:items()`, `g:setStandby()`, `g:recipe()` and so on.
+
+== Direct access to functions and values
+
+For everything else, scripts can use the building's own Blueprint functions and values.
+
+[source,lua]
+----
+local g = net.adapter(1)                -- building at adapter A1
+
+for _, f in ipairs(g:functions()) do    -- what can this building do?
+  print(f)                              -- e.g. "SetPowerMode(integer Mode)"
+end
+
+g:call("SetPowerMode", 2)               -- call a function
+local v = g:call("GetCurrentOutput")    -- functions can return values
+
+for _, p in ipairs(g:properties("Power")) do print(p) end
+print(g:get("mPowerProduction"))        -- read a value
+g:set("TargetSpeed", 50)                -- write a value (only if marked "(set)")
+----
+
+[cols="1,2"]
+|===
+|Command |What it does
+
+|`g:functions([filter])`
+|Every function the building offers to Blueprints.
+
+|`g:call("Name", ...)`
+|Calls a function. Numbers, true/false, text, other buildings, enum names (`"EMode::Fast"` or `"Fast"`),
+positions `{x=, y=, z=}` in meters and colours `{r=, g=, b=}` work as values.
+
+|`g:properties([filter])`
+|All values. Those marked `(set)` can be written.
+
+|`g:get("Name")` / `g:set("Name", value)`
+|Read or write a value.
+|===
+
+== Safety and balance
+
+Scripts must never let a player skip game progress or change another mod's balance. Therefore:
+
+* Functions that dismantle, delete or upgrade buildings are blocked.
+* Functions that unlock, research, give items or use cheat or debug features are blocked.
+* Buildings from the base game can only be read this way. Changing them goes through ScriptNet's own commands,
+which respect power shards, Somersloops and unlocked recipes.
+* Values with "Unlock" in their name cannot be written.
+* Functions that another mod locks behind research are only allowed once that research is done,
+for example steam production on the Refined Power Modular Reactor.
+
+If your mod has a function that scripts should not call, tell us on the
+https://discord.gg/V2qsQhQtw4[ScriptNet Discord] and it will be blocked.
